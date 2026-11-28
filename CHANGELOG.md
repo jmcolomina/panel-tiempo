@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.0.1 · 2026-11-28
+- **Borrar bloques**: al borrar un bloque automático ya no vuelve a aparecer. Queda quitado esa semana y su rato se queda libre (si es una grabación, también su edición y publicación). Los bloques creados a mano se borran del todo.
+- **Replanificar sin mover lo que ya estaba bien**: los bloques automáticos que siguen siendo válidos se quedan donde están y solo se coloca lo que falta. Nuevo botón «Reorganizar todo» en Semana para recolocar desde cero.
+- La publicación comprueba antes de subir que la carpeta FTP es la de Mi tiempo.
+
 ## 1.0.0 · 2026-11-28
 - Primera versión de Mi tiempo en tiempo.ekonomai.com.
 - **Planificador automático**: coloca solo, en los huecos libres de esta semana y la siguiente, la preparación de clases (la víspera de cada día con clase), la oposición (horas en sesiones, repartidas entre parte práctica, temario y programación), el deporte (sesiones en días no seguidos) y los vídeos de YouTube (grabar exterior el fin de semana con buen tiempo y antes de la puesta de sol, grabar en el estudio entre semana, editar y publicar). Orden: clases → mínimos → ideales. Lo que no se hace se recoloca; lo que mueves o creas tú queda fijado.

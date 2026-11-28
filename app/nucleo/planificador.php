@@ -135,8 +135,10 @@ function rango_fechas(string $a, string $b): array
 
 /**
  * Replanifica desde ahora hasta el domingo de la semana siguiente. Devuelve un resumen legible.
+ * Por defecto es estable: los bloques automáticos que siguen siendo válidos se quedan donde están y solo se
+ * coloca lo que falta. Con $desde_cero = true se recoloca todo lo automático pendiente.
  */
-function planificar(): array
+function planificar(bool $desde_cero = false): array
 {
     $hoy = hoy();
     $ya = (int)date('G') * 60 + (int)date('i');
@@ -148,8 +150,16 @@ function planificar(): array
 
     $pdo = db();
     $pdo->beginTransaction();
-    // 1. Fuera lo automático que no se ha empezado (lo fijado, hecho o creado a mano se queda)
-    $borrados = (int)q("DELETE FROM bloques WHERE origen = 'auto' AND fijado = 0 AND estado = 'pendiente' AND (fecha > ? OR (fecha = ? AND inicio >= ?))", [$hoy, $hoy, $ahora_hm])->rowCount();
+    // 1. Lo automático que no se ha empezado: se queda lo que sigue valiendo; el resto se quita (lo fijado, hecho o creado a mano no se toca)
+    $cands = filas("SELECT * FROM bloques WHERE origen = 'auto' AND fijado = 0 AND estado = 'pendiente' AND (fecha > ? OR (fecha = ? AND inicio >= ?))", [$hoy, $hoy, $ahora_hm]);
+    $quedan = $desde_cero ? [] : bloques_validos($cands, $hoy, $plan->hasta, $ya);
+    $borrados = 0;
+    foreach ($cands as $c) {
+        if (!isset($quedan[(int)$c['id']])) {
+            q('DELETE FROM bloques WHERE id = ?', [$c['id']]);
+            $borrados++;
+        }
+    }
 
     // 2. Huecos libres de cada día
     foreach (rango_fechas($hoy, $plan->hasta) as $f) {
@@ -161,7 +171,8 @@ function planificar(): array
         foreach (fijos_de($f) as $x) {
             $plan->ocupar($f, (int)$x['a'], (int)$x['b']);
         }
-        foreach (filas("SELECT inicio, fin FROM bloques WHERE fecha = ? AND estado IN ('pendiente','hecho')", [$f]) as $b) {
+        // Lo cancelado también ocupa: si quitas un bloque, ese rato queda libre para ti, no para otra cosa
+        foreach (filas("SELECT inicio, fin FROM bloques WHERE fecha = ? AND estado IN ('pendiente','hecho','cancelado')", [$f]) as $b) {
             $plan->ocupar($f, amin($b['inicio']), amin($b['fin']));
         }
     }
@@ -172,7 +183,7 @@ function planificar(): array
         if (!$mats || !actividad('clases')['activa']) {
             continue;
         }
-        if (valor("SELECT COUNT(*) FROM bloques WHERE actividad = 'clases' AND para = ? AND estado IN ('pendiente','hecho')", [$d])) {
+        if (valor("SELECT COUNT(*) FROM bloques WHERE actividad = 'clases' AND para = ? AND estado IN ('pendiente','hecho','cancelado')", [$d])) {
             continue;
         }
         $dur = min(240, array_sum(array_map(fn($m) => (int)$m['minutos'], $mats)));
@@ -238,6 +249,110 @@ function planificar(): array
     return ['colocados' => count($plan->nuevos), 'quitados' => $borrados, 'avisos' => $plan->avisos];
 }
 
+/**
+ * De los bloques automáticos pendientes, cuáles pueden quedarse donde están: caben en el tiempo libre de hoy
+ * (sin chocar con citas, bloques fijados ni entre sí), siguen haciendo falta y no pasan del ideal de la semana.
+ * @return array<int, true> ids que se quedan
+ */
+function bloques_validos(array $cands, string $hoy, string $hasta, int $ya): array
+{
+    $ids = array_column($cands, 'id');
+    $margen = (int)horario()['margen'];
+    $libre = [];
+    $libre_de = function (string $f) use (&$libre, $hoy, $ya, $ids, $margen): array {
+        if (!isset($libre[$f])) {
+            $fr = dia_info($f)['franjas'];
+            if ($f === $hoy) {
+                $fr = restar_intervalo($fr, 0, $ya);
+            }
+            foreach (fijos_de($f) as $x) {
+                $fr = restar_intervalo($fr, (int)$x['a'] - $margen, (int)$x['b'] + $margen);
+            }
+            foreach (filas("SELECT id, inicio, fin FROM bloques WHERE fecha = ? AND estado IN ('pendiente','hecho','cancelado')", [$f]) as $b) {
+                if (!in_array($b['id'], $ids)) {
+                    $fr = restar_intervalo($fr, amin($b['inicio']) - $margen, amin($b['fin']) + $margen);
+                }
+            }
+            $libre[$f] = $fr;
+        }
+        return $libre[$f];
+    };
+    $cabe = function (array $b) use (&$libre, $libre_de, $margen): bool {
+        $a = amin($b['inicio']);
+        $z = amin($b['fin']);
+        foreach ($libre_de($b['fecha']) as [$x, $y]) {
+            if ($x <= $a && $z <= $y) {
+                $libre[$b['fecha']] = restar_intervalo($libre[$b['fecha']], $a - $margen, $z + $margen);
+                return true;
+            }
+        }
+        return false;
+    };
+    // Lo que ya cuenta en cada semana sin estos bloques (hecho, fijado, manual o cancelado)
+    $base = function (string $act, string $l) use ($ids, $hoy, $ya): float {
+        $u = 0.0;
+        $uni = actividad($act)['unidad'];
+        foreach (filas("SELECT * FROM bloques WHERE actividad = ? AND fecha BETWEEN ? AND ? AND estado IN ('hecho','pendiente','cancelado')", [$act, $l, sumar_dias($l, 6)]) as $b) {
+            if (in_array($b['id'], $ids) || ($b['estado'] === 'pendiente' && ($b['fecha'] < $hoy || ($b['fecha'] === $hoy && amin($b['fin']) <= $ya)))) {
+                continue;
+            }
+            $u += match ($uni) {
+                'horas' => (amin($b['fin']) - amin($b['inicio'])) / 60,
+                'videos' => in_array($b['subtipo'], ['exterior', 'interior'], true) ? 1 : 0,
+                default => 1,
+            };
+        }
+        return $u;
+    };
+    $cuenta = [];
+    $quedan = [];
+    $grupos = [];
+    $orden = ['clases' => 0, 'youtube' => 1, 'oposicion' => 3, 'deporte' => 4];
+    usort($cands, function ($x, $y) use ($orden) {
+        $px = ($orden[$x['actividad']] ?? 9) + ($x['actividad'] === 'youtube' && !in_array($x['subtipo'], ['exterior', 'interior'], true) ? 1 : 0);
+        $py = ($orden[$y['actividad']] ?? 9) + ($y['actividad'] === 'youtube' && !in_array($y['subtipo'], ['exterior', 'interior'], true) ? 1 : 0);
+        return [$px, $x['fecha'], $x['inicio']] <=> [$py, $y['fecha'], $y['inicio']];
+    });
+    $dep_dia = [];
+    $para_ok = [];
+    foreach ($cands as $b) {
+        $act = $b['actividad'];
+        if ($b['fecha'] > $hasta || !actividad($act)['activa']) {
+            continue;
+        }
+        $l = lunes_de($b['fecha']);
+        $k = "$act|$l";
+        $cuenta[$k] ??= $base($act, $l);
+        $ideal = objetivo_semana($act, $l)[1];
+        $ok = match ($act) {
+            'clases' => $b['para'] && $b['para'] > $b['fecha'] && clases_de($b['para']) && !isset($para_ok[$b['para']])
+                && !valor("SELECT COUNT(*) FROM bloques WHERE actividad = 'clases' AND para = ? AND estado IN ('hecho','cancelado') ", [$b['para']]),
+            'oposicion' => $cuenta[$k] + (amin($b['fin']) - amin($b['inicio'])) / 60 <= $ideal + 0.25,
+            'deporte' => $cuenta[$k] + 1 <= $ideal && !isset($dep_dia[$b['fecha']]) && !valor("SELECT COUNT(*) FROM bloques WHERE actividad = 'deporte' AND fecha = ? AND estado IN ('hecho','pendiente') AND id NOT IN (" . implode(',', array_map('intval', $ids)) . ')', [$b['fecha']]),
+            'youtube' => in_array($b['subtipo'], ['exterior', 'interior'], true)
+                ? ($cuenta[$k] + 1 <= $ideal && ($b['subtipo'] !== 'exterior' || (buen_tiempo($b['fecha']) !== false && amin($b['fin']) <= ocaso($b['fecha']))))
+                : ($b['grupo'] && (isset($grupos[$b['grupo']]) || valor("SELECT COUNT(*) FROM bloques WHERE grupo = ? AND subtipo IN ('exterior','interior') AND estado IN ('hecho','pendiente') AND id NOT IN (" . implode(',', array_map('intval', $ids)) . ')', [$b['grupo']]))),
+            default => false,
+        };
+        if (!$ok || !$cabe($b)) {
+            continue;
+        }
+        $quedan[(int)$b['id']] = true;
+        if ($act === 'clases') {
+            $para_ok[$b['para']] = true;
+        } elseif ($act === 'deporte') {
+            $dep_dia[$b['fecha']] = true;
+            $cuenta[$k] += 1;
+        } elseif ($act === 'oposicion') {
+            $cuenta[$k] += (amin($b['fin']) - amin($b['inicio'])) / 60;
+        } elseif (in_array($b['subtipo'], ['exterior', 'interior'], true)) {
+            $cuenta[$k] += 1;
+            $grupos[$b['grupo']] = true;
+        }
+    }
+    return $quedan;
+}
+
 /** Días de la semana $l que caen dentro del plan. */
 function dias_plan(Plan $p, string $l): array
 {
@@ -277,7 +392,7 @@ function planificar_horas(Plan $p, string $l, string $nivel): void
     $pg = progreso_semana('oposicion', $l);
     $obj = $nivel === 'ideal' ? $pg['ideal'] : $pg['min'];
     $puestos = array_sum(array_map(fn($b) => $b['b'] - $b['a'], $p->nuevos_semana($l, 'oposicion')));
-    $falta = (int)round($obj * 60) - (int)round(($pg['hecho'] + $pg['plan']) * 60) - $puestos;
+    $falta = (int)round($obj * 60) - (int)round(($pg['hecho'] + $pg['plan'] + $pg['cancel']) * 60) - $puestos;
     $dur_s = max(30, (int)$a['duracion']);
     $max_dia = max(1, (int)$a['max_dia']);
     $dias = dias_plan($p, $l);
@@ -317,7 +432,7 @@ function planificar_sesiones(Plan $p, string $l, string $nivel): void
     $a = actividad('deporte');
     $pg = progreso_semana('deporte', $l);
     $obj = (int)round($nivel === 'ideal' ? $pg['ideal'] : $pg['min']);
-    $falta = $obj - (int)round($pg['hecho'] + $pg['plan']) - count($p->nuevos_semana($l, 'deporte'));
+    $falta = $obj - (int)round($pg['hecho'] + $pg['plan'] + $pg['cancel']) - count($p->nuevos_semana($l, 'deporte'));
     $dur = max(15, (int)$a['duracion']);
     $dias = dias_plan($p, $l);
     while ($falta > 0) {
@@ -390,7 +505,7 @@ function planificar_youtube(Plan $p, string $l, string $nivel): void
     $pg = progreso_semana('youtube', $l);
     $obj = (int)round($nivel === 'ideal' ? $pg['ideal'] : $pg['min']);
     $grab_nuevas = $p->nuevos_semana($l, 'youtube', fn($b) => in_array($b['subtipo'], ['exterior', 'interior'], true));
-    $falta = $obj - (int)round($pg['hecho'] + $pg['plan']) - count($grab_nuevas);
+    $falta = $obj - (int)round($pg['hecho'] + $pg['plan'] + $pg['cancel']) - count($grab_nuevas);
     $dias = dias_plan($p, $l);
     while ($falta > 0) {
         // Tipos que ya hay esta semana
@@ -468,6 +583,25 @@ function colocar_tras(Plan $p, string $f, int $dur, int $tras, string $sub, stri
         }
     }
     return null;
+}
+
+/**
+ * Borra un bloque. Uno automático no se borra del todo: queda «cancelado» para que el planificador no lo
+ * vuelva a poner esa semana (si es una grabación, con su edición y publicación). Uno manual se borra.
+ */
+function borrar_bloque(array $b): string
+{
+    if ($b['origen'] === 'auto' && $b['estado'] === 'pendiente') {
+        if ($b['actividad'] === 'youtube' && in_array($b['subtipo'], ['exterior', 'interior'], true) && $b['grupo']) {
+            q("UPDATE bloques SET estado = 'cancelado' WHERE grupo = ? AND estado = 'pendiente'", [$b['grupo']]);
+        }
+        q("UPDATE bloques SET estado = 'cancelado' WHERE id = ?", [$b['id']]);
+        registrar('bloque', 'Quitado: ' . $b['titulo'] . ' (' . fecha_corta($b['fecha']) . ')');
+        return 'Bloque quitado: ese rato queda libre y esta semana no se vuelve a poner' . ($b['actividad'] === 'youtube' && in_array($b['subtipo'], ['exterior', 'interior'], true) ? ' (ni su edición y publicación)' : '') . '.';
+    }
+    q('DELETE FROM bloques WHERE id = ?', [$b['id']]);
+    registrar('bloque', 'Borrado: ' . $b['titulo'] . ' (' . fecha_corta($b['fecha']) . ')');
+    return 'Bloque borrado.';
 }
 
 /** Pide replanificar en la siguiente página (con los datos recién guardados ya cargados). */

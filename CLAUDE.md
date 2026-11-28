@@ -5,7 +5,7 @@ Publicado en **https://tiempo.ekonomai.com** (Hostinger Premium, PHP 8.3, SQLite
 
 ## Qué hace
 
-Jose define su horario, sus objetivos semanales (mínimo e ideal) y su agenda; **el planificador coloca solo los bloques** en los huecos libres de esta semana y la siguiente. Él marca cada bloque como hecho o no hecho y puede arrastrarlo (queda fijado). Lo no hecho se recoloca. Se replanifica sola una vez al día y tras cada cambio.
+Jose define su horario, sus objetivos semanales (mínimo e ideal) y su agenda; **el planificador coloca solo los bloques** en los huecos libres de esta semana y la siguiente. Él marca cada bloque como hecho o no hecho y puede arrastrarlo (queda fijado). Lo no hecho se recoloca. Se replanifica sola una vez al día y tras cada cambio, de forma estable: los bloques automáticos que siguen siendo válidos no se mueven (`bloques_validos()`); «Reorganizar todo» recoloca desde cero. Borrar un bloque automático lo deja «cancelado»: cuenta para el objetivo de esa semana y su rato queda libre.
 
 Prioridad: preparar clases (víspera de cada día con clase) → mínimos (oposición, deporte, YouTube) → ideales. El orden se cambia en Objetivos.
 

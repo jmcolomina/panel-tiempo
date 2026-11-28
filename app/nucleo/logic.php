@@ -295,14 +295,17 @@ function progreso_semana(string $act, string $l): array
     $plan = 0.0;
     $min_hecho = 0;
     $min_plan = 0;
-    foreach (filas("SELECT * FROM bloques WHERE actividad = ? AND fecha BETWEEN ? AND ? AND estado IN ('hecho','pendiente')", [$act, $l, $fin]) as $b) {
+    $cancel = 0.0;
+    foreach (filas("SELECT * FROM bloques WHERE actividad = ? AND fecha BETWEEN ? AND ? AND estado IN ('hecho','pendiente','cancelado')", [$act, $l, $fin]) as $b) {
         $m = amin($b['fin']) - amin($b['inicio']);
         $u = match ($a['unidad']) {
             'horas' => $m / 60,
             'videos' => in_array($b['subtipo'], ['exterior', 'interior'], true) ? 1 : 0,
             default => 1,
         };
-        if ($b['estado'] === 'hecho') {
+        if ($b['estado'] === 'cancelado') {
+            $cancel += $u; // quitado a propósito esta semana: el planificador no lo repone
+        } elseif ($b['estado'] === 'hecho') {
             $hecho += $u;
             $min_hecho += $m;
         } elseif ($b['fecha'] > $hoy || ($b['fecha'] === $hoy && $b['fin'] > $ahora)) {
@@ -311,7 +314,7 @@ function progreso_semana(string $act, string $l): array
         }
     }
     [$min, $ideal] = objetivo_semana($act, $l);
-    return ['hecho' => $hecho, 'plan' => $plan, 'min' => $min, 'ideal' => $ideal, 'min_hecho' => $min_hecho, 'min_plan' => $min_plan,
+    return ['hecho' => $hecho, 'plan' => $plan, 'cancel' => $cancel, 'min' => $min, 'ideal' => $ideal, 'min_hecho' => $min_hecho, 'min_plan' => $min_plan,
         'estado' => $hecho >= $ideal && $ideal > 0 ? 'ideal' : ($hecho >= $min ? 'minimo' : ($hecho + $plan >= $min ? 'en_camino' : 'riesgo'))];
 }
 

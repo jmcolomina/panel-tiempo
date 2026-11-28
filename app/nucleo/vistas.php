@@ -358,7 +358,8 @@ function vista_semana(string $f): void
       <?php if ($l !== lunes_de($hoy)): ?><a class="btn-sm" href="<?= url('semana') ?>">Esta semana</a><?php endif; ?>
       <span class="derecha fila-btn">
         <button class="btn nuevo-bloque" data-fecha="<?= h(max($hoy, $l)) ?>">+ Bloque</button>
-        <?= form_accion_inicio('replanificar') ?><button class="btn prim">↻ Replanificar</button></form>
+        <?= form_accion_inicio('replanificar') ?><button class="btn prim" title="Coloca lo que falta; lo que ya está bien se queda donde está">↻ Replanificar</button></form>
+        <?= form_accion_inicio('replanificar') ?><input type="hidden" name="desde_cero" value="1"><button class="btn-sm" data-confirm="Se recoloca desde cero todo lo automático pendiente (lo hecho, lo fijado y lo tuyo no se toca). ¿Seguir?" title="Recoloca desde cero todo lo automático pendiente">Reorganizar todo</button></form>
       </span>
     </div>
     <div class="objs-fila">
@@ -432,7 +433,7 @@ function vista_semana(string $f): void
         </section>
       <?php endforeach; ?>
     </div>
-    <p class="mini-txt">Último plan: <?= h(ajuste('plan_ultimo', 'nunca')) ?>. El planificador recoloca solo lo automático y pendiente desde ahora; lo que mueves o creas tú queda fijado.</p>
+    <p class="mini-txt">Último plan: <?= h(ajuste('plan_ultimo', 'nunca')) ?>. Al replanificar, lo que ya está bien se queda donde está y solo se coloca lo que falta; lo que mueves o creas tú queda fijado. Si borras un bloque automático, esa semana no se vuelve a poner.</p>
     <?php
     layout_fin();
 }

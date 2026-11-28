@@ -142,10 +142,8 @@ if ($p === 'accion' && $metodo === 'POST') {
         case 'bloque_guardar':
             $b = $id ? fila('SELECT * FROM bloques WHERE id = ?', [$id]) : null;
             if ($b && !empty($_POST['borrar'])) {
-                q('DELETE FROM bloques WHERE id = ?', [$id]);
-                registrar('bloque', 'Borrado: ' . $b['titulo']);
+                flash(borrar_bloque($b));
                 pedir_replan();
-                flash('Bloque borrado. Si era automático y hace falta, el planificador lo vuelve a colocar; para que no lo haga, baja el objetivo.');
                 break;
             }
             $f = $fecha('fecha');
@@ -176,7 +174,7 @@ if ($p === 'accion' && $metodo === 'POST') {
             break;
 
         case 'replanificar':
-            $r = planificar();
+            $r = planificar(!empty($_POST['desde_cero']));
             registrar('plan', "Replanificado: {$r['colocados']} bloques colocados");
             flash('Semana replanificada: ' . $r['colocados'] . ' bloques colocados.' . ($r['avisos'] ? ' Ojo: ' . implode(' ', $r['avisos']) : ''), $r['avisos'] ? 'error' : 'ok');
             break;

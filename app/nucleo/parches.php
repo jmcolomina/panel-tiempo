@@ -192,8 +192,8 @@ function op_bloque_borrar(array $op): string
     if ($b['estado'] !== 'pendiente') {
         throw new ParcheError('solo se borran bloques pendientes (este está «' . $b['estado'] . '»).');
     }
-    q('DELETE FROM bloques WHERE id = ?', [$b['id']]);
-    return 'Bloque borrado: ' . fecha_corta($b['fecha']) . ' ' . $b['titulo'];
+    borrar_bloque($b);
+    return 'Bloque quitado: ' . fecha_corta($b['fecha']) . ' ' . $b['titulo'];
 }
 
 const CAMPOS_FIJO = ['categoria' => CATEGORIAS_FIJO, 'titulo' => 't', 'fecha' => 'd', 'fecha_fin' => 'd', 'dia_completo' => 'i', 'inicio' => 't', 'fin' => 't', 'notas' => 't'];
