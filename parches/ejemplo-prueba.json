@@ -1,0 +1,10 @@
+{"formato":"tiempo-parche","titulo":"Prueba","requiere_version":"1.0.0","operaciones":[
+ {"op":"fijo_upsert","clave":"boda-paloma-luisma","categoria":"ocio","titulo":"Boda de Paloma y Luisma","fecha":"2026-12-12","dia_completo":1},
+ {"op":"actividad","clave":"oposicion","min_semana":6,"prefs":{"partes":{"practica":50,"temario":40,"programacion":10}}},
+ {"op":"materia_upsert","codigo":"PSP","minutos":90},
+ {"op":"tema_upsert","temas":[{"numero":1,"titulo":"Representación y comunicación de la información"},{"numero":2,"titulo":"Elementos funcionales de un ordenador digital"}]},
+ {"op":"periodo_upsert","clave":"navidad-2026","objetivos":{"oposicion":[12,18]}},
+ {"op":"festivo","fecha":"2027-05-01","descripcion":"Día del Trabajo"},
+ {"op":"ajuste","clave":"horario","valor":{"acostarse_max":"23:15"}},
+ {"op":"bloque_crear","fecha":"2026-12-01","inicio":"20:30","duracion":30,"actividad":"personal","titulo":"Llamar a mamá"}
+]}

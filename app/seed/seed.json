@@ -1,0 +1,795 @@
+{
+ "actividades": [
+  {
+   "clave": "clases",
+   "nombre": "Preparar clases",
+   "color": "#2f6fb0",
+   "unidad": "horas",
+   "min_semana": 0,
+   "ideal_semana": 0,
+   "duracion": 60,
+   "max_dia": 1,
+   "prefs": {
+    "franjas": [
+     [
+      "17:00",
+      "20:00"
+     ]
+    ]
+   },
+   "orden": 1
+  },
+  {
+   "clave": "oposicion",
+   "nombre": "Oposición",
+   "color": "#7a4fb5",
+   "unidad": "horas",
+   "min_semana": 5,
+   "ideal_semana": 10,
+   "duracion": 60,
+   "max_dia": 2,
+   "prefs": {
+    "franjas": [
+     [
+      "17:00",
+      "21:00"
+     ]
+    ],
+    "finde_franjas": [
+     [
+      "09:30",
+      "13:30"
+     ],
+     [
+      "16:30",
+      "20:00"
+     ]
+    ],
+    "partes": {
+     "practica": 60,
+     "temario": 30,
+     "programacion": 10
+    }
+   },
+   "orden": 2
+  },
+  {
+   "clave": "deporte",
+   "nombre": "Deporte",
+   "color": "#2f9e6b",
+   "unidad": "sesiones",
+   "min_semana": 3,
+   "ideal_semana": 5,
+   "duracion": 60,
+   "max_dia": 1,
+   "prefs": {
+    "franjas": [
+     [
+      "19:00",
+      "21:00"
+     ]
+    ],
+    "finde_franjas": [
+     [
+      "10:00",
+      "13:30"
+     ],
+     [
+      "17:00",
+      "20:00"
+     ]
+    ],
+    "texto": "pesas · bici estática · saco"
+   },
+   "orden": 3
+  },
+  {
+   "clave": "youtube",
+   "nombre": "YouTube",
+   "color": "#d64541",
+   "unidad": "videos",
+   "min_semana": 1,
+   "ideal_semana": 2,
+   "duracion": 90,
+   "max_dia": 1,
+   "prefs": {
+    "exterior_min": 150,
+    "interior_min": 90,
+    "editar_min": 60,
+    "publicar_min": 15,
+    "minimo_tipo": "exterior",
+    "exterior_franjas": [
+     [
+      "09:30",
+      "14:00"
+     ],
+     [
+      "15:30",
+      "20:30"
+     ]
+    ],
+    "interior_franjas": [
+     [
+      "19:00",
+      "21:00"
+     ],
+     [
+      "17:00",
+      "19:00"
+     ]
+    ],
+    "lluvia_max": 40,
+    "editar_en_dias": 3
+   },
+   "orden": 4
+  },
+  {
+   "clave": "ocio",
+   "nombre": "Ocio",
+   "color": "#d99a1e",
+   "unidad": "horas",
+   "orden": 5
+  },
+  {
+   "clave": "obligacion",
+   "nombre": "Obligación",
+   "color": "#6b7280",
+   "unidad": "horas",
+   "orden": 6
+  },
+  {
+   "clave": "personal",
+   "nombre": "Personal",
+   "color": "#8a8f98",
+   "unidad": "horas",
+   "orden": 7
+  }
+ ],
+ "materias": [
+  {
+   "codigo": "PSP",
+   "nombre": "Programación de Servicios y Procesos (2º DAM)",
+   "minutos": 60,
+   "fin_clases": "2027-03-17",
+   "dias": "5"
+  },
+  {
+   "codigo": "SGE",
+   "nombre": "Sistemas de Gestión Empresarial (2º DAM)",
+   "minutos": 60,
+   "fin_clases": "2027-03-17",
+   "dias": "2,4"
+  },
+  {
+   "codigo": "AW",
+   "nombre": "Aplicaciones Web (2º SMR)",
+   "minutos": 45,
+   "fin_clases": "2027-06-09",
+   "dias": "1,5"
+  },
+  {
+   "codigo": "PI",
+   "nombre": "Proyecto Intermodular (2º SMR)",
+   "minutos": 30,
+   "fin_clases": "2027-04-08",
+   "dias": "4"
+  },
+  {
+   "codigo": "DIG4",
+   "nombre": "Digitalización (4º ESO)",
+   "minutos": 30,
+   "fin_clases": "2027-06-18",
+   "dias": "1,2,3"
+  },
+  {
+   "codigo": "DB",
+   "nombre": "Digitalización Básica (1º ESO)",
+   "minutos": 30,
+   "fin_clases": "2027-06-18",
+   "dias": "3,4"
+  }
+ ],
+ "festivos": [
+  {
+   "fecha": "2026-09-08",
+   "descripcion": "Día de Extremadura"
+  },
+  {
+   "fecha": "2026-10-12",
+   "descripcion": "Fiesta Nacional"
+  },
+  {
+   "fecha": "2026-11-02",
+   "descripcion": "No lectivo (Todos los Santos)"
+  },
+  {
+   "fecha": "2026-12-07",
+   "descripcion": "No lectivo"
+  },
+  {
+   "fecha": "2026-12-08",
+   "descripcion": "Inmaculada"
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2026-12-29",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2026-12-30",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2027-01-04",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2027-01-05",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2027-01-06",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2027-01-07",
+   "descripcion": "Navidad"
+  },
+  {
+   "fecha": "2027-01-29",
+   "descripcion": "No lectivo (Día del Docente)"
+  },
+  {
+   "fecha": "2027-02-08",
+   "descripcion": "Carnaval"
+  },
+  {
+   "fecha": "2027-02-09",
+   "descripcion": "Carnaval"
+  },
+  {
+   "fecha": "2027-03-22",
+   "descripcion": "Semana Santa"
+  },
+  {
+   "fecha": "2027-03-23",
+   "descripcion": "Semana Santa"
+  },
+  {
+   "fecha": "2027-03-24",
+   "descripcion": "Semana Santa"
+  },
+  {
+   "fecha": "2027-03-25",
+   "descripcion": "Semana Santa"
+  },
+  {
+   "fecha": "2027-03-26",
+   "descripcion": "Semana Santa"
+  },
+  {
+   "fecha": "2027-03-29",
+   "descripcion": "Semana Santa"
+  },
+  {
+   "fecha": "2026-09-25",
+   "descripcion": "Fiesta local de Navalmoral"
+  },
+  {
+   "fecha": "2027-02-18",
+   "descripcion": "Fiesta local de Navalmoral"
+  }
+ ],
+ "periodos": [
+  {
+   "clave": "navidad-2026",
+   "nombre": "Navidad",
+   "tipo": "vacaciones",
+   "desde": "2026-12-23",
+   "hasta": "2027-01-07",
+   "objetivos": {
+    "oposicion": [
+     10,
+     15
+    ],
+    "deporte": [
+     4,
+     5
+    ],
+    "youtube": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "clave": "semana-santa-2027",
+   "nombre": "Semana Santa",
+   "tipo": "vacaciones",
+   "desde": "2027-03-22",
+   "hasta": "2027-03-29",
+   "objetivos": {
+    "oposicion": [
+     10,
+     15
+    ],
+    "deporte": [
+     4,
+     5
+    ],
+    "youtube": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "clave": "junio-sin-clases-2027",
+   "nombre": "Final de curso (sin clases)",
+   "tipo": "sin_clases",
+   "desde": "2027-06-21",
+   "hasta": "2027-06-30",
+   "objetivos": {}
+  },
+  {
+   "clave": "verano-2027",
+   "nombre": "Verano",
+   "tipo": "vacaciones",
+   "desde": "2027-07-01",
+   "hasta": "2027-08-31",
+   "objetivos": {
+    "deporte": [
+     4,
+     5
+    ],
+    "youtube": [
+     2,
+     3
+    ]
+   }
+  }
+ ],
+ "temas": [
+  {
+   "numero": 1,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 2,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 3,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 4,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 5,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 6,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 7,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 8,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 9,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 10,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 11,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 12,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 13,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 14,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 15,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 16,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 17,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 18,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 19,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 20,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 21,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 22,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 23,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 24,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 25,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 26,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 27,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 28,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 29,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 30,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 31,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 32,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 33,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 34,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 35,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 36,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 37,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 38,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 39,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 40,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 41,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 42,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 43,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 44,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 45,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 46,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 47,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 48,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 49,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 50,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 51,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 52,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 53,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 54,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 55,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 56,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 57,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 58,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 59,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 60,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 61,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 62,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 63,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 64,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 65,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 66,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 67,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 68,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 69,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 70,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 71,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 72,
+   "titulo": "",
+   "estado": "pendiente"
+  },
+  {
+   "numero": 73,
+   "titulo": "",
+   "estado": "pendiente"
+  }
+ ],
+ "ajustes": {
+  "horario": {
+   "levantarse": {
+    "1": "08:00",
+    "2": "06:15",
+    "3": "08:00",
+    "4": "06:15",
+    "5": "06:15"
+   },
+   "levantarse_libre": "08:00",
+   "disponible_desde": {
+    "1": "17:00",
+    "2": "17:00",
+    "3": "17:00",
+    "4": "17:00",
+    "5": "17:00"
+   },
+   "empezar_libre": "09:30",
+   "comida_libre": [
+    "14:00",
+    "16:30"
+   ],
+   "cena": [
+    "21:00",
+    "21:45"
+   ],
+   "sueno_min": 450,
+   "acostarse_max": "23:00",
+   "desconexion": 30,
+   "margen": 10,
+   "libre_finde_min": 240
+  },
+  "orden_prioridades": [
+   "oposicion:min",
+   "deporte:min",
+   "youtube:min",
+   "oposicion:ideal",
+   "deporte:ideal",
+   "youtube:ideal"
+  ],
+  "oposicion_fecha": "2027-06-19",
+  "oposicion_nota": "Previsión: junio de 2027 (fecha aproximada; cámbiala cuando salga la convocatoria). Objetivo principal: entrar en las listas de interinos. Si se elimina el requisito de aprobar el práctico para entrar en listas, revisar el reparto entre partes (ahora 60 % práctica).",
+  "ubicacion": {
+   "nombre": "Cáceres",
+   "lat": 39.4753,
+   "lon": -6.3724
+  },
+  "curso_inicio": "2026-09-24",
+  "contrato_fin": "2027-08-31",
+  "plan_auto": "1",
+  "remoto_docente_url": "https://panel.ekonomai.com",
+  "remoto_sketching_url": "https://panel.sketchingterapia.com"
+ }
+}

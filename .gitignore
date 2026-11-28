@@ -1,0 +1,4 @@
+app/nucleo/config.php
+app/data/
+*.sqlite
+.DS_Store
